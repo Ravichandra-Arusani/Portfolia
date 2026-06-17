@@ -41,11 +41,28 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          {/* Resume pill download button */}
+          <a
+            href="/Ravi_Arusani_CV.pdf"
+            download
+            className="text-sm font-medium px-4 py-1.5 bg-[#6C63FF]/15 border border-[#6C63FF]/40 text-[#6C63FF] rounded-full hover:bg-[#6C63FF]/25 hover:border-[#6C63FF] transition-all duration-200 min-h-[44px] flex items-center"
+          >
+            Resume ↓
+          </a>
+          {/* Notion resume pill — outlined */}
+          <a
+            href="https://app.notion.com/p/Arusani-Ravi-Chandra-Prakash-Resume-3823133daa3c803f95b3d74ebbc56360?source=copy_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium px-4 py-1.5 bg-transparent border border-[#6C63FF] text-[#6C63FF] rounded-full hover:bg-[#6C63FF]/15 transition-all duration-200 min-h-[44px] flex items-center"
+          >
+            Notion →
+          </a>
         </div>
 
         {/* Mobile Toggle */}
-        <button 
-          className="md:hidden z-50 relative p-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-white" 
+        <button
+          className="md:hidden z-50 relative p-2 min-h-[44px] min-w-[44px] flex items-center justify-center text-white"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
         >
@@ -65,6 +82,25 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
+            {/* Resume in mobile menu */}
+            <a
+              href="/Ravi_Arusani_CV.pdf"
+              download
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-semibold text-[#6C63FF] min-h-[44px] flex items-center justify-center"
+            >
+              Resume ↓
+            </a>
+            {/* Notion resume in mobile menu */}
+            <a
+              href="https://app.notion.com/p/Arusani-Ravi-Chandra-Prakash-Resume-3823133daa3c803f95b3d74ebbc56360?source=copy_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="text-2xl font-semibold text-[#6C63FF] min-h-[44px] flex items-center justify-center"
+            >
+              View Resume (Notion)
+            </a>
           </div>
         </div>
       </div>
