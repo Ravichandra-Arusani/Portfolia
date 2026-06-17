@@ -7,7 +7,7 @@ import Contact from '../components/Contact';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0f0f0f] text-white overflow-hidden">
+    <main className="min-h-screen overflow-hidden" style={{ background: '#1a1a2e', color: '#E8E8F0' }}>
       <Navbar />
       <Hero />
       <About />

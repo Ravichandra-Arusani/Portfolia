@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import CursorGlow from "../components/CursorGlow";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,8 +20,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`scroll-smooth ${inter.variable} antialiased`} style={{ scrollBehavior: 'smooth' }}>
-      <body className="bg-[#0f0f0f] text-white min-h-screen font-sans flex flex-col selection:bg-[#6C63FF] selection:text-white">
+    <html lang="en" className={`scroll-smooth ${inter.variable} antialiased`} style={{ scrollBehavior: "smooth" }}>
+      <body
+        className="min-h-screen font-sans flex flex-col"
+        style={{
+          background: "#1a1a2e",
+          color: "#E8E8F0",
+        }}
+      >
+        <CursorGlow />
         {children}
       </body>
     </html>

@@ -1,19 +1,95 @@
 @import "tailwindcss";
 
 @theme {
-  --color-indigo: #6C63FF;
+  --color-accent: #FF6B9D;
+  --color-teal: #4ECDC4;
+  --color-yellow: #FFE66D;
+  --color-lavender: #C44DFF;
+  --color-navy: #1a1a2e;
   --font-sans: var(--font-inter);
 }
 
+/* ── Base ── */
+html {
+  scrollbar-color: #C44DFF #1a1a2e;
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: #1a1a2e;
+}
+
+::selection {
+  background-color: rgba(255, 107, 157, 0.3);
+  color: #fff;
+}
+
+/* ── Scroll reveal ── */
 @layer utilities {
   .fade-in-section {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transform: translateY(32px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
   }
-  
+
   .fade-in-section.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ── Ambient orb drift keyframes ── */
+@keyframes orbit1 {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(15px, -12px); }
+  66%  { transform: translate(-10px, 8px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes orbit2 {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(-12px, 10px); }
+  66%  { transform: translate(8px, -6px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes orbit3 {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(8px, 15px); }
+  66%  { transform: translate(-15px, -8px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── Typewriter cursor blink ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+  color: #FFE66D;
+}
+
+/* ── Holographic shimmer (card overlay) ── */
+.holo-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.holo-card .holo-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.holo-card:hover .holo-overlay {
+  opacity: 1;
 }
